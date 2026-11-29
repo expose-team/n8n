@@ -1,0 +1,43 @@
+{
+	"name": "@expose-team/n8n-nodes-expose",
+	"version": "0.1.0",
+	"description": "n8n community node for Expose. Search people, companies, and schools from a workflow.",
+	"license": "MIT",
+	"homepage": "https://expose.team/integrations/n8n",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/expose-team/n8n.git"
+	},
+	"keywords": ["n8n-community-node-package", "n8n", "expose", "osint"],
+	"author": {
+		"name": "Expose",
+		"email": "support@expose.team"
+	},
+	"scripts": {
+		"build": "n8n-node build",
+		"build:watch": "tsc --watch",
+		"dev": "n8n-node dev",
+		"lint": "n8n-node lint",
+		"lint:fix": "n8n-node lint --fix",
+		"release": "n8n-node release",
+		"prepublishOnly": "n8n-node prerelease",
+		"test": "node --experimental-strip-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test test/**/*.test.mjs"
+	},
+	"files": ["dist"],
+	"n8n": {
+		"n8nNodesApiVersion": 1,
+		"strict": true,
+		"credentials": ["dist/credentials/ExposeApi.credentials.js"],
+		"nodes": ["dist/nodes/Expose/Expose.node.js"]
+	},
+	"devDependencies": {
+		"@n8n/node-cli": "*",
+		"eslint": "9.32.0",
+		"prettier": "3.6.2",
+		"release-it": "^21.1.0",
+		"typescript": "5.9.2"
+	},
+	"peerDependencies": {
+		"n8n-workflow": "*"
+	}
+}

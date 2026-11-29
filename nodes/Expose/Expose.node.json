@@ -1,0 +1,18 @@
+{
+	"node": "@expose-team/n8n-nodes-expose.expose",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Utility"],
+	"resources": {
+		"credentialDocumentation": [
+			{
+				"url": "https://expose.team/integrations/n8n"
+			}
+		],
+		"primaryDocumentation": [
+			{
+				"url": "https://expose.team/integrations/n8n"
+			}
+		]
+	}
+}
