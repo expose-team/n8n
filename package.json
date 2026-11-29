@@ -1,6 +1,6 @@
 {
 	"name": "@expose-team/n8n-nodes-expose",
-	"version": "0.1.0",
+	"version": "1.0.0",
 	"description": "n8n community node for Expose. Search people, companies, and schools from a workflow.",
 	"license": "MIT",
 	"homepage": "https://expose.team/integrations/n8n",
@@ -8,7 +8,12 @@
 		"type": "git",
 		"url": "git+https://github.com/expose-team/n8n.git"
 	},
-	"keywords": ["n8n-community-node-package", "n8n", "expose", "osint"],
+	"keywords": [
+		"n8n-community-node-package",
+		"n8n",
+		"expose",
+		"osint"
+	],
 	"author": {
 		"name": "Expose",
 		"email": "support@expose.team"
@@ -23,12 +28,21 @@
 		"prepublishOnly": "n8n-node prerelease",
 		"test": "node --experimental-strip-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test test/**/*.test.mjs"
 	},
-	"files": ["dist"],
+	"files": [
+		"dist"
+	],
+	"publishConfig": {
+		"access": "public"
+	},
 	"n8n": {
 		"n8nNodesApiVersion": 1,
 		"strict": true,
-		"credentials": ["dist/credentials/ExposeApi.credentials.js"],
-		"nodes": ["dist/nodes/Expose/Expose.node.js"]
+		"credentials": [
+			"dist/credentials/ExposeApi.credentials.js"
+		],
+		"nodes": [
+			"dist/nodes/Expose/Expose.node.js"
+		]
 	},
 	"devDependencies": {
 		"@n8n/node-cli": "*",
