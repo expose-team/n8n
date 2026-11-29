@@ -1,6 +1,6 @@
 {
 	"name": "@expose-team/n8n-nodes-expose",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"description": "n8n community node for Expose. Search people, companies, and schools from a workflow.",
 	"license": "MIT",
 	"homepage": "https://expose.team/integrations/n8n",
