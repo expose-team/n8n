@@ -25,7 +25,38 @@ An invalid key fails the node with HTTP 401. An account with no credits fails wi
 
 ## Install
 
-This package is not on npm yet. To try it locally:
+On a self-hosted n8n instance:
+
+1. Open **Settings**, then **Community Nodes**.
+2. Select **Install**.
+3. Enter `@expose-team/n8n-nodes-expose`.
+4. Agree to install the package, then select **Install**.
+
+The Expose node then appears in the nodes panel. Create an **Expose API** credential and paste the key from [Integrations](https://expose.team/platform/integrations).
+
+## Example
+
+Find a person by email:
+
+1. Add an **Expose** node.
+2. Set **Operation** to **Find Person**.
+3. Set **Search By** to **Email**.
+4. Set **Email** to `jane@example.com`.
+
+The node returns one item for that match. A shortened item looks like this:
+
+```json
+{
+  "id": 12345678,
+  "emails": [{ "address": "jane@example.com", "verified": false, "type": "professional" }],
+  "names": [{ "first_name": "jane", "middle_name": null, "last_name": "doe", "network": "linkedin" }],
+  "profiles": [{ "url": "linkedin.com/in/janedoe", "network": "linkedin", "verified": true }]
+}
+```
+
+Several matches become several items. A second email needs a second Expose node and uses another credit.
+
+## Development
 
 ```bash
 npm install
@@ -33,9 +64,7 @@ npm test
 npm run dev
 ```
 
-`npm run dev` starts n8n with this node loaded. Open the editor, add the Expose node, and connect the credential.
-
-After the package is published, install it from the n8n community nodes panel as `@expose-team/n8n-nodes-expose`.
+`npm run dev` starts n8n with this node loaded.
 
 ## Compatibility
 
